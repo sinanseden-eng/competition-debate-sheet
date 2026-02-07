@@ -96,14 +96,14 @@
             display: block;
         }
 
-        /* --- BOX HEIGHTS (Tuned for A4) --- */
+        /* --- BOX HEIGHTS (Tuned for A4 + 20% increase) --- */
         /* Page 1: Phase 1 needs to fit comfortably */
-        .box-phase1 { min-height: 250px; } 
+        .box-phase1 { min-height: 300px; } /* Increased from 250px */
 
         /* Page 2: Phase 2 + Phase 3 */
-        .box-stats  { min-height: 400px; } /* Large space for USSR stats */
-        .box-usa    { min-height: 180px; } /* Two of these for USA */
-        .box-killer { min-height: 120px; } /* Final summaries */
+        .box-stats  { min-height: 480px; } /* Increased from 400px */
+        .box-usa    { min-height: 216px; } /* Increased from 180px */
+        .box-killer { min-height: 144px; } /* Increased from 120px */
 
         /* PRINT MEDIA QUERY */
         @media print {
