@@ -9,18 +9,18 @@
             font-family: 'Courier New', Courier, monospace; /* Secret Agent style */
             max-width: 210mm; /* A4 Width */
             margin: 0 auto;
-            padding: 10mm; /* Standard Print Margin */
+            padding: 10mm; 
             color: #000;
-            line-height: 1.3;
+            line-height: 1.2;
         }
         
         /* HEADER */
         h1 {
             text-align: center;
             border-bottom: 4px solid black;
-            margin: 0 0 20px 0;
-            padding-bottom: 10px;
-            font-size: 28px;
+            margin: 0 0 10px 0;
+            padding-bottom: 5px;
+            font-size: 24px;
             text-transform: uppercase;
             letter-spacing: 2px;
         }
@@ -28,9 +28,9 @@
         .header-info {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 30px;
+            margin-bottom: 15px;
             font-weight: bold;
-            font-size: 16px;
+            font-size: 14px;
             border-bottom: 1px solid #000;
             padding-bottom: 5px;
         }
@@ -38,10 +38,9 @@
         /* SECTIONS */
         .section {
             border: 3px solid black;
-            padding: 20px;
-            margin-bottom: 30px;
-            /* Ensure the whole section moves to next page if it doesn't fit */
-            page-break-inside: auto; 
+            padding: 15px;
+            margin-bottom: 20px;
+            background: white;
         }
 
         .section-title {
@@ -49,9 +48,9 @@
             color: white;
             padding: 5px 15px;
             font-weight: bold;
-            font-size: 18px;
+            font-size: 16px;
             display: inline-block;
-            margin-top: -35px; /* Pull title up to overlap border */
+            margin-top: -30px; /* Pull title up to overlap border */
             margin-left: -5px;
             text-transform: uppercase;
         }
@@ -60,49 +59,57 @@
         .grid-box {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 30px;
+            gap: 20px;
         }
 
         h3 {
             margin-top: 0;
+            margin-bottom: 5px;
             text-decoration: underline;
-            font-size: 18px;
+            font-size: 16px;
         }
+        
+        p { margin: 5px 0; font-size: 12px; font-weight: bold; }
 
-        /* WRITING AREAS (The "5x Larger" Boxes) */
+        /* WRITING AREAS */
         .notes-area {
-            border: 2px dotted #999; /* Dotted line is better for writing guides */
-            background-color: transparent; /* No grey background to save ink */
-            margin-top: 10px;
-            margin-bottom: 20px;
+            border: 2px dotted #999; 
+            background-color: transparent; 
+            margin-top: 5px;
+            margin-bottom: 10px;
             width: 100%;
             display: block;
         }
 
-        /* Specific Sizes */
-        .box-large { min-height: 400px; } /* ~10cm tall */
-        .box-huge  { min-height: 600px; } /* ~15cm tall */
-        .box-medium { min-height: 250px; } /* ~6cm tall */
+        /* Specific Sizes - CALCULATED FOR A4 FIT */
+        /* Phase 1: 2 boxes per column. Total height needs to be under ~220mm */
+        .box-large { min-height: 300px; } 
+        
+        /* Phase 2: 1 huge box vs 2 medium boxes */
+        .box-huge  { min-height: 550px; } 
+        .box-medium { min-height: 240px; } 
+        
         .box-killer { min-height: 200px; } 
 
         /* PRINT SETTINGS */
         @media print {
             body { 
-                padding: 0; 
-                font-size: 12pt;
+                padding: 5mm; 
             }
+            
+            /* FORCE PAGE BREAKS */
             .section {
-                border-width: 2px;
-                /* Avoid breaking inside a section if possible */
-                page-break-inside: auto;
+                page-break-after: always; /* Force new page after every section */
+                page-break-inside: avoid; /* Try to keep section content together */
             }
+            
+            /* Except the last section */
+            .section:last-of-type {
+                page-break-after: auto;
+            }
+
             .notes-area {
-                /* Never cut a writing box in half */
                 page-break-inside: avoid;
-            }
-            h3, p, strong {
-                /* Keep headings with their boxes */
-                page-break-after: avoid;
             }
         }
     </style>
@@ -117,20 +124,19 @@
         <span>DATE: __________________</span>
     </div>
 
-    <!-- PHASE 1 -->
+    <!-- PHASE 1: DEEP READING (Fits on Page 1) -->
     <div class="section">
         <div class="section-title">PHASE 1: DEEP READING</div>
-        <p><em>Instructions: Read both articles. Record key points below.</em></p>
         
         <div class="grid-box">
             <!-- USSR Column -->
             <div>
                 <h3>Perspective A: The Collective (USSR)</h3>
                 
-                <p><strong>✅ Key Benefit found in text:</strong></p>
+                <p>✅ Key Benefit found in text:</p>
                 <div class="notes-area box-large"></div>
                 
-                <p><strong>⚠️ Hidden Cost found in text:</strong></p>
+                <p>⚠️ Hidden Cost found in text:</p>
                 <div class="notes-area box-large"></div>
             </div>
 
@@ -138,20 +144,16 @@
             <div style="border-left: 2px solid black; padding-left: 20px;">
                 <h3>Perspective B: Free Market (USA)</h3>
                 
-                <p><strong>✅ Key Benefit found in text:</strong></p>
+                <p>✅ Key Benefit found in text:</p>
                 <div class="notes-area box-large"></div>
                 
-                <p><strong>⚠️ Hidden Cost found in text:</strong></p>
+                <p>⚠️ Hidden Cost found in text:</p>
                 <div class="notes-area box-large"></div>
             </div>
         </div>
     </div>
-    <!-- END PHASE 1 (Likely fills Page 1 & start of Page 2) -->
 
-    <div style="page-break-before: always;"></div> 
-    <!-- Force new page for neatness if printing on A4 -->
-
-    <!-- PHASE 2 -->
+    <!-- PHASE 2: TARGETED INTELLIGENCE (Fits on Page 2) -->
     <div class="section">
         <div class="section-title">PHASE 2: TARGETED INTELLIGENCE</div>
         <p><em>Use external sources (Internet/Books). Be precise with numbers!</em></p>
@@ -160,8 +162,7 @@
             <!-- USSR MISSION -->
             <div>
                 <h3>MISSION A: USSR FACTS</h3>
-                <p>Find <strong>ONE statistic</strong> about life in the 1960s (Cost of bread? Wait time for cars? Engineer numbers?)</p>
-                <!-- Huge Box -->
+                <p>Find <strong>ONE statistic</strong> about life in the 1960s:</p>
                 <div class="notes-area box-huge"></div>
                 <p><em>Source: _______________________</em></p>
             </div>
@@ -181,7 +182,7 @@
         </div>
     </div>
 
-    <!-- PHASE 3 -->
+    <!-- PHASE 3: THE ARSENAL (Fits on Page 3) -->
     <div class="section">
         <div class="section-title">PHASE 3: THE ARSENAL</div>
         <p>Review your notes above. Choose the <strong>single strongest fact</strong> for each side to use in the debate.</p>
